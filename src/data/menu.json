@@ -1,0 +1,189 @@
+{
+  "company": {
+    "name": "Sewing Lab Limited",
+    "shortBrand": "SEWING LAB",
+    "logoUrl": "https://sewinglabapparel.com/wp-content/uploads/2024/06/cropped-cropped-Untitled-1-01.png",
+    "tagline": "Apparel Buying House & Garment Sourcing — Dhaka, Bangladesh",
+    "location": "Uttara, Dhaka, Bangladesh",
+    "address": "House 54 (Lift – 5), Road 3, Sector 12, Uttara, Dhaka 1230, Bangladesh",
+    "ukAddress": "Sewing Lab UK Ltd · Anchor Business Park, Anchor Mill, Oldham OL9 6AZ, United Kingdom",
+    "advisingBank": "Available Upon Verified LC / Buyer Application",
+    "phone": "+880 1785-685815",
+    "whatsappUrl": "https://wa.me/8801785685815",
+    "email": "info@sewinglabapparel.com",
+    "domain": "sewinglabapparel.com",
+    "hours": "Sat – Thu · 09:30 – 18:30 BST"
+  },
+  "primaryNav": [
+    {
+      "id": "home",
+      "label": "Home",
+      "path": "/",
+      "description": "Overview of Sewing Lab Ltd. sourcing and manufacturing",
+      "showInTopBar": false,
+      "showInMobileDock": true
+    },
+    {
+      "id": "about",
+      "label": "About Us",
+      "path": "/about",
+      "description": "Our Dhaka buying house heritage and merchandising standards",
+      "showInTopBar": true,
+      "showInMobileDock": false
+    },
+    {
+      "id": "sustainability",
+      "label": "Sustainability",
+      "path": "/sustainability",
+      "description": "Ethical sourcing, 16+ compliance certifications, and sustainable fabrics",
+      "showInTopBar": true,
+      "showInMobileDock": false
+    },
+    {
+      "id": "products",
+      "label": "Products",
+      "path": "/womenswear",
+      "description": "Apparel divisions starting with Womenswear, Menswear, Kids, and more",
+      "showInTopBar": true,
+      "showInMobileDock": true,
+      "children": [
+        {
+          "id": "womenswear",
+          "label": "Womenswear",
+          "path": "/womenswear",
+          "description": "Casual, formal, leisure, and active jersey ladieswear"
+        },
+        {
+          "id": "menswear",
+          "label": "Menswear",
+          "path": "/menswear",
+          "description": "Tailored shirting, chinos, polos, and jersey essentials"
+        },
+        {
+          "id": "kids",
+          "label": "Kids",
+          "path": "/kids",
+          "description": "OEKO-TEX certified childrenswear and soft organic knits"
+        },
+        {
+          "id": "activewear",
+          "label": "Activewear",
+          "path": "/activewear",
+          "description": "4-way stretch interlock, seamless, and moisture-wicking programs"
+        },
+        {
+          "id": "home-textiles",
+          "label": "Home Textiles",
+          "path": "/home-textiles",
+          "description": "Sleepwear specialists, ultra-soft jersey and woven collections"
+        },
+        {
+          "id": "denim",
+          "label": "Denim",
+          "path": "/denim",
+          "description": "Sustainable eco-dyed, ozone & laser washed denim in Bangladesh"
+        },
+        {
+          "id": "knitwear",
+          "label": "Knitwear",
+          "path": "/knitwear",
+          "description": "Heavyweight fleece hoodies, sustainable yarns, and jersey staples"
+        },
+        {
+          "id": "outerwear-tailoring",
+          "label": "Outwear",
+          "path": "/outerwear-tailoring",
+          "description": "London sample room prototypes with Head Office & Bangladesh bulk manufacturing"
+        }
+      ]
+    },
+    {
+      "id": "suppliers",
+      "label": "Suppliers",
+      "path": "/suppliers",
+      "description": "Compliant partner factory directory and vendor onboarding portal",
+      "showInTopBar": true,
+      "showInMobileDock": true
+    },
+    {
+      "id": "services",
+      "label": "Services",
+      "path": "/services",
+      "description": "End-to-end sampling, mill sourcing, AQL inspection, and FOB shipping",
+      "showInTopBar": false,
+      "showInMobileDock": false
+    },
+    {
+      "id": "gallery",
+      "label": "Gallery",
+      "path": "/gallery",
+      "description": "Studio, production lines, and textile QA archive",
+      "showInTopBar": false,
+      "showInMobileDock": false
+    },
+    {
+      "id": "catalog",
+      "label": "Spec Catalog",
+      "path": "/catalog",
+      "description": "Full technical garment specification catalog",
+      "showInTopBar": false,
+      "showInMobileDock": false
+    },
+    {
+      "id": "contact",
+      "label": "Contact Us",
+      "path": "/contact",
+      "description": "Submit an apparel RFQ or sample request",
+      "showInTopBar": false,
+      "showInMobileDock": true
+    },
+    {
+      "id": "terms",
+      "label": "Terms & Conditions",
+      "path": "/terms-and-conditions",
+      "description": "Legal terms, compliance, and ethical standards",
+      "showInTopBar": true,
+      "showInMobileDock": false
+    }
+  ],
+  "ctaAction": {
+    "label": "Contact Us",
+    "route": "contact"
+  },
+  "footerColumns": [
+    {
+      "title": "Quick Link",
+      "links": [
+        { "label": "Home", "route": "home" },
+        { "label": "About Us", "route": "about" },
+        { "label": "Sustainability", "route": "sustainability" },
+        { "label": "Products", "route": "products", "division": "womenswear" },
+        { "label": "Contact Us", "route": "contact" }
+      ]
+    },
+    {
+      "title": "Sourcing & Legal",
+      "links": [
+        { "label": "Services", "route": "services" },
+        { "label": "All Apparel Specs", "route": "catalog" },
+        { "label": "Supplier Portal", "route": "suppliers" },
+        { "label": "Gallery", "route": "gallery" },
+        { "label": "Terms & Conditions", "route": "terms" }
+      ]
+    }
+  ],
+  "certifications": [
+    "OEKO-TEX Standard 100",
+    "amfori BSCI",
+    "Sedex",
+    "WRAP",
+    "GOTS Organic",
+    "OCS Organic",
+    "ZDHC",
+    "RSC",
+    "Nirapon",
+    "BCI",
+    "Higg Index",
+    "CTPAT"
+  ]
+}
