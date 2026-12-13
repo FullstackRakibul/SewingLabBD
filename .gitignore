@@ -1,7 +1,9 @@
-node_modules/
-build/
-dist/
-coverage/
+/node_modules/
+/build/
+/dist/
+/coverage/
+.vite/
+*.tsbuildinfo
 .DS_Store
 *.log
 .env*
