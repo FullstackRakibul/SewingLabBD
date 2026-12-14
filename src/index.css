@@ -32,6 +32,8 @@
 :root {
   --sl-accent: #d91e2a;
   --sl-accent-hover: #b91c1c;
+  /* Accent for text. Lightened on dark surfaces to keep small type readable. */
+  --sl-accent-text: var(--sl-accent);
   --background: #ffffff;
   --foreground: #0a0a0a;
   --card: #ffffff;
@@ -95,6 +97,11 @@
     font-family: var(--font-display);
     text-wrap: balance;
   }
+}
+
+.dark,
+.on-dark {
+  --sl-accent-text: color-mix(in oklab, var(--sl-accent) 77%, white);
 }
 
 .font-editorial {

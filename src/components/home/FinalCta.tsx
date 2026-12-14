@@ -66,7 +66,7 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
           {/* Left Headline & Address Summary */}
           <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
             <div className="space-y-3">
-              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent-text)] uppercase">
                 Book Appointment
               </p>
               <h2 className="font-editorial text-3xl font-medium tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
@@ -81,18 +81,28 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
               </p>
             </div>
 
-            <div className="space-y-3 border-t border-neutral-200 pt-5 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
+            <div className="space-y-3 border-t border-neutral-200 pt-5 text-sm text-neutral-600 dark:border-neutral-800 dark:text-neutral-300">
               <div className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sl-accent)]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[var(--sl-accent-text)]" />
                 <span>{menuConfig.company.address}</span>
               </div>
               <div className="flex items-center gap-2.5 tabular-nums">
-                <Phone className="h-4 w-4 shrink-0 text-[var(--sl-accent)]" />
-                <span>{menuConfig.company.phone}</span>
+                <Phone className="h-4 w-4 shrink-0 text-[var(--sl-accent-text)]" />
+                <a
+                  href={`tel:${menuConfig.company.phone.replace(/[^+\d]/g, "")}`}
+                  className="py-1 underline-offset-4 hover:underline"
+                >
+                  {menuConfig.company.phone}
+                </a>
               </div>
               <div className="flex items-center gap-2.5">
-                <Mail className="h-4 w-4 shrink-0 text-[var(--sl-accent)]" />
-                <span>{menuConfig.company.email}</span>
+                <Mail className="h-4 w-4 shrink-0 text-[var(--sl-accent-text)]" />
+                <a
+                  href={`mailto:${menuConfig.company.email}`}
+                  className="py-1 underline-offset-4 hover:underline"
+                >
+                  {menuConfig.company.email}
+                </a>
               </div>
             </div>
           </div>
@@ -104,7 +114,7 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                 {confirmedRef ? (
                   <div className="space-y-5 py-4">
                     <div className="flex items-start gap-3 rounded-md bg-neutral-950 p-5 text-white">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sl-accent)]" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--sl-accent-text)]" />
                       <div className="space-y-1">
                         <p className="font-mono text-xs text-neutral-300 tabular-nums">
                           Reference · {confirmedRef}
@@ -127,9 +137,16 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                     </Button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
+                  <form
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="space-y-4"
+                  >
                     {error && (
-                      <div className="rounded-md border border-[var(--sl-accent)] bg-red-50/80 px-4 py-3 text-xs font-medium text-[var(--sl-accent)] dark:bg-red-950/30">
+                      <div
+                        role="alert"
+                        className="rounded-md border border-[var(--sl-accent)] bg-red-50/80 px-4 py-3 text-xs font-medium text-[var(--sl-accent-text)] dark:bg-red-950/30"
+                      >
                         {error}
                       </div>
                     )}
@@ -139,6 +156,8 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                         <Label htmlFor="home-apt-name">Name *</Label>
                         <Input
                           id="home-apt-name"
+                          autoComplete="name"
+                          required
                           value={name}
                           onChange={(e) => setName(e.target.value)}
                           placeholder="Name"
@@ -149,6 +168,8 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                         <Input
                           id="home-apt-email"
                           type="email"
+                          autoComplete="email"
+                          required
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="Email"
@@ -162,6 +183,8 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                       </Label>
                       <Input
                         id="home-apt-phone"
+                        type="tel"
+                        autoComplete="tel"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="+880 / +44 / +1..."
@@ -172,6 +195,7 @@ export function FinalCta({ onNavigate }: FinalCtaProps) {
                       <Label htmlFor="home-apt-msg">Message *</Label>
                       <Textarea
                         id="home-apt-msg"
+                        required
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
                         placeholder="Share your target product category, estimated quantity, or appointment preference..."

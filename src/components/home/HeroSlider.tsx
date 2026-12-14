@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import {
   ArrowRight,
   ChevronLeft,
@@ -76,7 +76,8 @@ interface HeroSliderProps {
 
 export function HeroSlider({ onNavigate }: HeroSliderProps) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const prefersReduced = useReducedMotion();
+  const [isPaused, setIsPaused] = useState(Boolean(prefersReduced));
   const touchStartX = useRef<number | null>(null);
 
   const total = HERO_SLIDES.length;
@@ -100,6 +101,13 @@ export function HeroSlider({ onNavigate }: HeroSliderProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      // Leave arrow keys alone while someone is using a form control.
+      if (
+        e.target instanceof HTMLElement &&
+        e.target.closest("input, textarea, select, [role='tab']")
+      ) {
+        return;
+      }
       if (e.key === "ArrowRight") goNext();
       if (e.key === "ArrowLeft") goPrev();
     };
@@ -120,7 +128,7 @@ export function HeroSlider({ onNavigate }: HeroSliderProps) {
         if (delta < -45) goNext();
         touchStartX.current = null;
       }}
-      className="relative flex min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden bg-[#0A0A0A] text-white"
+      className="relative flex min-h-[calc(100dvh-3.5rem)] md:min-h-[calc(100dvh-4rem)] w-full flex-col justify-between overflow-hidden bg-[#0A0A0A] text-white on-dark"
     >
       {/* Full-Viewport Background Photo with Ken Burns Crossfade */}
       <AnimatePresence mode="sync">
@@ -159,14 +167,13 @@ export function HeroSlider({ onNavigate }: HeroSliderProps) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.1 }}
-              className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase"
+              className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent-text)] uppercase"
             >
               Uttara, Dhaka · London Sample Room
             </motion.p>
 
-            <div className="overflow-hidden">
+            <div className="overflow-hidden pb-2">
               <motion.h1
-                key={`headline-${currentSlide.id}`}
                 initial={{ y: 40, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}

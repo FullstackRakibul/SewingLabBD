@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { Play, Pause, Film, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { STUDIO_IMAGES } from "@/data/apparelData";
@@ -65,7 +65,8 @@ interface VideoSectionProps {
 
 export function VideoSection({ onNavigate }: VideoSectionProps) {
   const [chapterIndex, setChapterIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
+  const prefersReduced = useReducedMotion();
+  const [playing, setPlaying] = useState(!prefersReduced);
   const active = FILM_CHAPTERS[chapterIndex];
 
   useEffect(() => {
@@ -82,7 +83,7 @@ export function VideoSection({ onNavigate }: VideoSectionProps) {
         {/* Section Header */}
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase">
+            <div className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent-text)] uppercase">
               <Film className="h-3.5 w-3.5" />
               <span>Atelier &amp; Factory Film Reel</span>
             </div>
@@ -204,11 +205,12 @@ export function VideoSection({ onNavigate }: VideoSectionProps) {
                 <button
                   key={chap.id}
                   type="button"
+                  aria-pressed={selected}
                   onClick={() => setChapterIndex(idx)}
                   className={cn(
                     "group flex flex-1 items-start gap-3.5 rounded-md border p-4 text-left transition-all cursor-pointer",
                     selected
-                      ? "border-[var(--sl-accent)] bg-neutral-950 text-white dark:bg-[#1A1A1A]"
+                      ? "on-dark border-[var(--sl-accent)] bg-neutral-950 text-white dark:bg-[#1A1A1A]"
                       : "border-neutral-200 bg-[#FAFAFA] text-neutral-800 hover:border-neutral-950 dark:border-neutral-800 dark:bg-[#121212] dark:text-neutral-200 dark:hover:border-white"
                   )}
                 >
@@ -216,8 +218,8 @@ export function VideoSection({ onNavigate }: VideoSectionProps) {
                     className={cn(
                       "font-mono text-xs font-semibold tabular-nums pt-0.5",
                       selected
-                        ? "text-[var(--sl-accent)]"
-                        : "text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white"
+                        ? "text-[var(--sl-accent-text)]"
+                        : "text-neutral-500 group-hover:text-neutral-900 dark:text-neutral-400 dark:group-hover:text-white"
                     )}
                   >
                     {chap.code}

@@ -20,6 +20,7 @@ import {
   MENSWEAR_LOOKBOOK_IMAGE,
 } from "@/data/productsData";
 import type { PageRoute, ProductDivision } from "@/types/navigation";
+import { cn } from "@/lib/utils";
 
 interface LookbookTile {
   id: string;
@@ -28,7 +29,40 @@ interface LookbookTile {
   division: ProductDivision;
   caption: string;
   image: string;
+  /** When the image is a contact sheet, the looks to crop out of it. */
+  crops?: SheetCrops;
   spanClass: string;
+}
+
+interface SheetCrops {
+  sheet: [width: number, height: number];
+  size: [width: number, height: number];
+  looks: { x: number; y: number; alt: string }[];
+}
+
+/** Shows selected looks from a contact sheet edge to edge, without its white gaps. */
+function SheetLooks({ src, crops }: { src: string; crops: SheetCrops }) {
+  const [w, h] = crops.size;
+  return (
+    <div className="absolute inset-0 flex gap-px bg-white">
+      {crops.looks.map((look) => (
+        <svg
+          key={`${look.x}-${look.y}`}
+          role="img"
+          aria-label={look.alt}
+          viewBox={`${look.x} ${look.y} ${w} ${h}`}
+          preserveAspectRatio="xMidYMin slice"
+          className="h-full min-w-0 flex-1"
+        >
+          <image
+            href={src}
+            width={crops.sheet[0]}
+            height={crops.sheet[1]}
+          />
+        </svg>
+      ))}
+    </div>
+  );
 }
 
 const LOOKBOOK_TILES: LookbookTile[] = [
@@ -39,6 +73,15 @@ const LOOKBOOK_TILES: LookbookTile[] = [
     division: "womenswear",
     caption: "Casual, formal, leisure, and active jersey with custom prints.",
     image: WOMENSWEAR_LOOKBOOK_IMAGE,
+    crops: {
+      sheet: [1837, 761],
+      size: [181, 318],
+      looks: [
+        { x: 572, y: 38, alt: "Cream printed hoodie and joggers set" },
+        { x: 1512, y: 38, alt: "Striped knit pullover and shorts set" },
+        { x: 1512, y: 414, alt: "White button-front shirt dress" },
+      ],
+    },
     spanClass: "md:col-span-7",
   },
   {
@@ -66,6 +109,15 @@ const LOOKBOOK_TILES: LookbookTile[] = [
     division: "menswear",
     caption: "Precision menswear spanning polos, chinos, poplin & outerwear.",
     image: MENSWEAR_LOOKBOOK_IMAGE,
+    crops: {
+      sheet: [1774, 499],
+      size: [242, 425],
+      looks: [
+        { x: 58, y: 32, alt: "Sand polo shirt with white trousers" },
+        { x: 996, y: 32, alt: "White linen shirt with beige chinos" },
+        { x: 1465, y: 32, alt: "Black bomber jacket with black trousers" },
+      ],
+    },
     spanClass: "md:col-span-7",
   },
 ];
@@ -78,10 +130,11 @@ const HOME_DIVISIONS_STRIP: {
   { id: "womenswear", label: "Womenswear", tag: "01" },
   { id: "menswear", label: "Menswear", tag: "02" },
   { id: "kids", label: "Kids", tag: "03" },
-  { id: "home-textiles", label: "Hometextiles", tag: "04" },
+  { id: "home-textiles", label: "Home Textiles", tag: "04" },
   { id: "outerwear-tailoring", label: "Outwear", tag: "05" },
   { id: "denim", label: "Denim", tag: "06" },
   { id: "activewear", label: "Activewear", tag: "07" },
+  { id: "knitwear", label: "Knitwear", tag: "08" },
 ];
 
 interface LookbookGridProps {
@@ -107,7 +160,7 @@ export function LookbookGrid({
         <div className="space-y-8">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
             <div className="space-y-3 lg:col-span-8">
-              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent-text)] uppercase">
                 Our Product
               </p>
               <h2 className="font-display text-3xl font-semibold tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
@@ -130,23 +183,23 @@ export function LookbookGrid({
             </div>
           </div>
 
-          {/* Interactive 7-Division Switcher Tiles */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {/* Interactive 8-Division Switcher Tiles */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-8">
             {HOME_DIVISIONS_STRIP.map((div) => (
               <button
                 key={div.id}
                 type="button"
                 onClick={() => onNavigate("products", div.id)}
-                className="group flex flex-col justify-between rounded-md border border-neutral-200 bg-white p-3.5 text-left transition-all hover:border-[var(--sl-accent)] hover:-translate-y-0.5 dark:border-neutral-800 dark:bg-[#161616] cursor-pointer"
+                className="group flex flex-col justify-between rounded-md border border-neutral-200 bg-white p-3.5 text-left transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring hover:border-[var(--sl-accent)] hover:-translate-y-0.5 dark:border-neutral-800 dark:bg-[#161616] cursor-pointer"
               >
-                <span className="font-mono text-[11px] text-[var(--sl-accent)] tabular-nums">
+                <span className="font-mono text-[11px] text-[var(--sl-accent-text)] tabular-nums">
                   {div.tag}
                 </span>
                 <div className="mt-3 flex items-center justify-between gap-1">
                   <span className="font-display text-xs font-semibold text-neutral-950 dark:text-white truncate">
                     {div.label}
                   </span>
-                  <ArrowRight className="h-3 w-3 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--sl-accent)]" />
+                  <ArrowRight className="h-3 w-3 shrink-0 text-neutral-400 transition-transform group-hover:translate-x-0.5 group-hover:text-[var(--sl-accent-text)]" />
                 </div>
               </button>
             ))}
@@ -166,32 +219,42 @@ export function LookbookGrid({
                   <button
                     type="button"
                     onClick={() => setLightboxTile(tile)}
-                    className="relative aspect-[16/10] w-full overflow-hidden bg-white cursor-pointer"
+                    aria-label={`View ${tile.title}`}
+                    className={cn(
+                      "relative aspect-[16/10] w-full cursor-pointer overflow-hidden bg-white focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+                      // The wide tile sets the row height; its neighbour fills it.
+                      !tile.crops && "md:aspect-auto md:flex-1"
+                    )}
                   >
-                    <img
-                      src={tile.image}
-                      alt={tile.title}
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
+                    {tile.crops ? (
+                      <SheetLooks src={tile.image} crops={tile.crops} />
+                    ) : (
+                      <img
+                        src={tile.image}
+                        alt={tile.title}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      />
+                    )}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
                     />
-                    <span className="pointer-events-none absolute right-4 top-4 rounded-sm bg-[#0A0A0A] px-2.5 py-1 font-mono text-[10px] tracking-widest text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+                    <span className="pointer-events-none absolute right-4 top-4 rounded-sm bg-[#0A0A0A] px-2.5 py-1 font-mono text-[10px] tracking-widest text-white opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
                       VIEW
                     </span>
                   </button>
 
                   <div className="flex items-center justify-between gap-4 border-t border-neutral-100 px-5 py-4 dark:border-neutral-800">
                     <div>
-                      <p className="font-mono text-[11px] text-[var(--sl-accent)] uppercase">
+                      <p className="font-mono text-[11px] text-[var(--sl-accent-text)] uppercase">
                         {tile.divisionLabel}
                       </p>
                       <h3 className="font-display text-base font-semibold text-neutral-950 dark:text-white">
                         {tile.title}
                       </h3>
-                      <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-1">
+                      <p className="text-xs text-neutral-600 dark:text-neutral-400">
                         {tile.caption}
                       </p>
                     </div>
@@ -215,7 +278,7 @@ export function LookbookGrid({
         <div className="space-y-6 border-t border-neutral-200 pt-12 dark:border-neutral-800">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase">
+              <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent-text)] uppercase">
                 Technical Specifications
               </p>
               <h3 className="mt-1 font-display text-2xl font-semibold text-neutral-950 dark:text-white">
@@ -308,7 +371,7 @@ export function LookbookGrid({
             <div>
               <div className="flex items-center justify-between border-b border-neutral-200 px-6 py-4 dark:border-neutral-800">
                 <div>
-                  <p className="font-mono text-xs text-[var(--sl-accent)] uppercase">
+                  <p className="font-mono text-xs text-[var(--sl-accent-text)] uppercase">
                     {lightboxTile.divisionLabel}
                   </p>
                   <DialogTitle className="font-display text-lg font-semibold text-neutral-950 dark:text-white">

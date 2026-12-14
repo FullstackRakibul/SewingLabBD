@@ -1,7 +1,7 @@
-import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { SectionHeading } from "@/components/common/SectionHeading";
 import { STUDIO_IMAGES } from "@/data/apparelData";
 import type { PageRoute, ProductDivision } from "@/types/navigation";
 
@@ -61,153 +61,82 @@ interface ProcessStripProps {
 }
 
 export function ProcessStrip({ onNavigate }: ProcessStripProps) {
-  const sectionRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const desktopShift = useTransform(scrollYProgress, [0, 1], [16, -64]);
-
-  const scrollTrackBy = (delta: number) => {
-    trackRef.current?.scrollBy({ left: delta, behavior: "smooth" });
-  };
-
   return (
-    <section
-      ref={sectionRef}
-      className="overflow-hidden border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#0A0A0A]"
-    >
-      <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-6 lg:px-8 lg:py-24 space-y-10">
-        {/* Header Row */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="space-y-3 lg:col-span-8">
-            <p className="font-mono text-xs font-medium tracking-[0.2em] text-[var(--sl-accent)] uppercase">
-              Sewing Lab Sample Section · London &amp; Dhaka
-            </p>
-            <h2 className="font-editorial text-3xl font-medium tracking-tight text-neutral-950 dark:text-white sm:text-4xl">
+    <section className="overflow-hidden border-b border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#0A0A0A]">
+      <div className="mx-auto max-w-[1200px] space-y-10 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <SectionHeading
+          editorial
+          kicker="Sewing Lab Sample Section · London & Dhaka"
+          title={
+            <>
               Is your perfect look just a stitch away?{" "}
               <span className="italic text-[var(--sl-accent)]">
                 Let&apos;s create it together.
               </span>
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
-              All initial tailoring samples are handcrafted in our London sample
-              room for quick, accurate prototype turnaround; high-quality textiles
-              sourced from Europe to Asia.
-            </p>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 lg:col-span-4 lg:justify-end">
-            <div className="hidden md:flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Scroll process left"
-                onClick={() => scrollTrackBy(-340)}
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="icon"
-                aria-label="Scroll process right"
-                onClick={() => scrollTrackBy(340)}
-              >
-                <ChevronRight className="h-4 w-4" />
-              </Button>
-            </div>
+            </>
+          }
+          intro="All initial tailoring samples are handcrafted in our London sample room for quick, accurate prototype turnaround; high-quality textiles sourced from Europe to Asia."
+          action={
             <Button
               variant="secondary"
-              size="sm"
               onClick={() => onNavigate("products", "outerwear-tailoring")}
             >
               Outwear Process
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-4 w-4" />
             </Button>
-          </div>
-        </div>
+          }
+        />
 
-        {/* Horizontal Scrollable Track on Desktop */}
-        <motion.div
-          style={{ x: desktopShift }}
-          className="hidden md:block will-change-transform"
+        {/* Swipeable on small screens; all five steps in view on desktop */}
+        <ol
+          tabIndex={0}
+          aria-label="Production process, five steps"
+          className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-5 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] focus-visible:outline-2 focus-visible:outline-ring sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:ml-0 lg:-mr-5 lg:grid lg:grid-cols-5 lg:gap-0 lg:overflow-visible lg:px-0 lg:pb-0"
         >
-          <div
-            ref={trackRef}
-            className="flex gap-5 overflow-x-auto pb-4 [scrollbar-width:none]"
-          >
-            {PROCESS_STEPS.map((item, idx) => (
-              <motion.article
-                key={item.step}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-10%" }}
-                transition={{ duration: 0.45, delay: idx * 0.08 }}
-                className="w-[300px] shrink-0 overflow-hidden rounded-md border border-neutral-200 bg-white flex flex-col dark:border-neutral-800 dark:bg-[#141414]"
-              >
-                <div className="aspect-[4/3] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
-                  <img
-                    src={item.image}
-                    alt={`${item.title} — ${item.location}`}
-                    referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover transition-transform duration-500 hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col justify-between p-5 space-y-3">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono font-semibold text-[var(--sl-accent)] tabular-nums">
-                        {item.step}.
-                      </span>
-                      <span className="text-neutral-500 dark:text-neutral-400">
-                        {item.location}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-lg font-semibold text-neutral-950 dark:text-white">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
-                      {item.detail}
-                    </p>
-                  </div>
-                </div>
-              </motion.article>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* Mobile Stacked Cards */}
-        <div className="grid grid-cols-1 gap-4 md:hidden">
-          {PROCESS_STEPS.map((item) => (
-            <article
-              key={`mob-${item.step}`}
-              className="overflow-hidden rounded-md border border-neutral-200 bg-white dark:border-neutral-800 dark:bg-[#141414]"
+          {PROCESS_STEPS.map((item, idx) => (
+            <motion.li
+              key={item.step}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-8%" }}
+              transition={{ duration: 0.45, delay: idx * 0.08 }}
+              className="group w-[72vw] max-w-[280px] shrink-0 snap-start lg:w-auto lg:max-w-none"
             >
-              <div className="aspect-[16/9] w-full overflow-hidden bg-neutral-100 dark:bg-neutral-900">
+              <div className="aspect-[4/3] overflow-hidden rounded-md bg-neutral-100 lg:mr-5 lg:aspect-[4/5] dark:bg-neutral-900">
                 <img
                   src={item.image}
-                  alt={`${item.title} — ${item.location}`}
+                  alt={`${item.title}: ${item.location}`}
+                  loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </div>
-              <div className="p-4 space-y-1.5">
-                <p className="font-mono text-xs text-[var(--sl-accent)] tabular-nums">
-                  {item.step} · {item.location}
-                </p>
-                <h3 className="font-display text-base font-semibold text-neutral-950 dark:text-white">
+
+              {/* Running stitch joining one step to the next */}
+              <div aria-hidden="true" className="mt-5 flex items-center">
+                <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--sl-accent)]" />
+                {idx < PROCESS_STEPS.length - 1 && (
+                  <span className="ml-2 flex-1 border-t-2 border-dashed border-[var(--sl-accent)]/50 max-lg:-mr-3 lg:mr-2" />
+                )}
+              </div>
+
+              <div className="mt-4 space-y-1.5 lg:pr-5">
+                <h3 className="font-display text-lg font-semibold text-neutral-950 dark:text-white">
+                  <span className="mr-2 font-mono text-sm text-[var(--sl-accent-text)] tabular-nums">
+                    {item.step}
+                  </span>
                   {item.title}
                 </h3>
-                <p className="text-xs leading-relaxed text-neutral-600 dark:text-neutral-300">
+                <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                  {item.location}
+                </p>
+                <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
                   {item.detail}
                 </p>
               </div>
-            </article>
+            </motion.li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );
